@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101a38">
+<title>قهرمانان دانش: مأموریت علوم</title>
+<style>
+:root{--bg:#101a38;--panel:#1b2a52;--panel2:#243866;--gold:#ffd166;--mint:#65e6c2;--pink:#ff7894;--text:#f6f7ff;--muted:#c2cbe6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#314b80 0,#101a38 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{font-weight:900;font-size:19px}.pill{background:#ffffff18;border:1px solid #ffffff25;border-radius:30px;padding:8px 12px;font-size:13px}
+.hero{margin:18px 0;background:linear-gradient(135deg,#354f91,#1c2b58);border:1px solid #ffffff25;border-radius:24px;padding:20px;text-align:center;box-shadow:0 12px 30px #0004}
+.hero .emoji{font-size:58px}.hero h1{font-size:25px;margin:8px 0}.hero p{color:var(--muted);line-height:1.9;margin:6px 0}
+.btn{border:0;border-radius:15px;padding:14px 18px;font: bold 16px Tahoma;cursor:pointer;background:var(--gold);color:#18203a;box-shadow:0 4px 0 #c28d28}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #c28d28}.btn.secondary{background:#ffffff18;color:white;box-shadow:none;border:1px solid #ffffff35}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stage{background:linear-gradient(145deg,#263b70,#1a294f);border:1px solid #ffffff22;border-radius:18px;padding:15px;min-height:125px;text-align:right;color:white;cursor:pointer}
+.stage:disabled{opacity:.42;cursor:not-allowed}.stage b{display:block;font-size:16px;margin:7px 0}.stage small{color:var(--muted);line-height:1.8}.stage .ico{font-size:28px}
+.card{background:#1b2a52;border:1px solid #ffffff25;border-radius:22px;padding:18px;margin-top:16px}
+.progress{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--mint),#a8f3a5);width:0;transition:.3s}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.question{font-size:19px;line-height:1.9;margin:18px 0}.answers{display:grid;gap:10px}.answer{background:#293d70;border:1px solid #ffffff25;color:white;border-radius:14px;padding:14px;text-align:right;font:15px Tahoma;cursor:pointer;line-height:1.7}.answer:disabled{cursor:default}.answer.correct{background:#17664f;border-color:#65e6c2}.answer.wrong{background:#78364c;border-color:#ff7894}
+.feedback{min-height:52px;line-height:1.8;color:var(--muted);margin:12px 0}.hidden{display:none!important}.footer{text-align:center;color:#aab7dc;font-size:11px;margin:20px 0}
+@media(max-width:420px){.wrap{padding:12px}.brand{font-size:16px}.hero h1{font-size:22px}.grid{gap:9px}.stage{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">🧪 قهرمانان دانش</div><div class="pill" id="topScore">⭐ امتیاز: ۰</div></div>
+ <section id="home">
+  <div class="hero"><div class="emoji">🚀🔬</div><h1>مأموریت نجات آزمایشگاه</h1><p>دانشمند کوچولو! آزمایشگاه اسرارآمیز قفل شده. با حل چالش‌های علوم، کلید هر مرحله را پیدا کن و دستگاه دانش را دوباره روشن کن.</p><button class="btn" onclick="showStages()">شروع ماجراجویی</button></div>
+  <div class="card"><b>🎮 روش بازی</b><p style="color:var(--muted);line-height:2">در هر مرحله به ۳ پرسش علوم پاسخ بده. جواب درست امتیاز می‌دهد؛ برای باز کردن مرحله بعد باید دست‌کم ۲ پاسخ درست داشته باشی. سه قلب داری؛ اگر تمام شوند می‌توانی مرحله را دوباره امتحان کنی.</p></div>
+ </section>
+ <section id="stages" class="hidden"><div class="top"><h2>نقشه مأموریت‌ها</h2><button class="btn secondary" onclick="goHome()">خانه</button></div><div class="grid" id="stageGrid"></div></section>
+ <section id="game" class="hidden">
+  <div class="top"><div class="pill" id="stageName">مرحله</div><div class="pill" id="hearts">❤️❤️❤️</div></div>
+  <div class="progress"><span id="bar"></span></div>
+  <div class="meta"><span id="qCount">پرسش ۱ از ۳</span><span id="stageScore">۰ امتیاز</span></div>
+  <div class="card"><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="btn hidden" id="nextBtn" onclick="nextQuestion()">ادامه مأموریت ←</button></div>
+ </section>
+ <section id="result" class="hidden"><div class="hero"><div class="emoji" id="resultEmoji">🏅</div><h1 id="resultTitle">آفرین!</h1><p id="resultText"></p><button class="btn" onclick="showStages()">بازگشت به نقشه</button></div></section>
+ <div class="footer">نسخه‌ی آزمایشی آموزشی • علوم پایه هشتم • ساخته‌شده برای یادگیری همراه بازی</div>
+</div>
+<script>
+const stages=[
+{title:"راز مواد",icon:"🧊",desc:"مواد و ویژگی‌های آن‌ها",qs:[
+["کدام گزینه یک تغییر فیزیکی است؟",["سوختن کاغذ","زنگ زدن آهن","ذوب شدن یخ","پختن تخم‌مرغ"],2,"در ذوب شدن یخ، جنس ماده عوض نمی‌شود و فقط حالت آن تغییر می‌کند."],
+["ذره‌های سازنده همه مواد کدام‌اند؟",["اتم‌ها و مولکول‌ها","سلول‌ها","اندام‌ها","سیاره‌ها"],0,"مواد از ذره‌هایی مانند اتم و مولکول ساخته شده‌اند."],
+["کدام ویژگی برای شناسایی یک ماده می‌تواند مفید باشد؟",["رنگ و چگالی","نام دانش‌آموز","روز هفته","شماره صفحه"],0,"ویژگی‌هایی مانند چگالی، رنگ و نقطه جوش به شناسایی مواد کمک می‌کنند."]]},
+{title:"سفر به درون زمین",icon:"🌋",desc:"سنگ‌ها و زمین",qs:[
+["سنگ‌های آذرین چگونه تشکیل می‌شوند؟",["از سرد شدن مواد مذاب","از فشرده شدن برف","از تبخیر آب دریا","از پوسیدن برگ‌ها"],0,"سنگ آذرین از سرد و سخت شدن مواد مذاب به وجود می‌آید."],
+["کدام لایه زمین در مرکز آن قرار دارد؟",["پوسته","گوشته","هسته","جو"],2,"هسته در بخش مرکزی زمین قرار دارد."],
+["فسیل بیشتر در کدام نوع سنگ پیدا می‌شود؟",["رسوبی","آذرین","دگرگونی","سنگ‌های آسمانی"],0,"فسیل‌ها بیشتر در سنگ‌های رسوبی حفظ می‌شوند."]]},
+{title:"نیرو و حرکت",icon:"🛹",desc:"نیروها و اثر آن‌ها",qs:[
+["نیرو می‌تواند چه اثری داشته باشد؟",["تغییر حرکت یا شکل جسم","تغییر گذشته","ساختن نور از هیچ","حذف جرم"],0,"نیرو می‌تواند سرعت، جهت حرکت یا شکل جسم را تغییر دهد."],
+["واحد اندازه‌گیری نیرو چیست؟",["متر","نیوتون","لیتر","ثانیه"],1,"واحد نیرو در دستگاه SI نیوتون است."],
+["اصطکاک معمولاً در برابر کدام مورد عمل می‌کند؟",["حرکت نسبی سطح‌ها","جرم جسم","رنگ جسم","حجم جسم"],0,"اصطکاک معمولاً با حرکت نسبی دو سطح مخالفت می‌کند."]]},
+{title:"انرژی و گرما",icon:"⚡",desc:"انواع انرژی و انتقال گرما",qs:[
+["گرما به طور طبیعی از کدام جسم منتقل می‌شود؟",["سردتر به گرم‌تر","گرم‌تر به سردتر","کم‌جرم به پرجرم","کوچک به بزرگ"],1,"گرما خودبه‌خود از جسم گرم‌تر به جسم سردتر منتقل می‌شود."],
+["کدام مورد رسانای خوب گرماست؟",["چوب","پلاستیک","مس","هوا"],2,"مس یک فلز و رسانای خوب گرماست."],
+["انرژی جنبشی به چه چیزی مربوط است؟",["حرکت جسم","رنگ جسم","جنس ظرف","دمای اتاق به‌تنهایی"],0,"هر جسم متحرک انرژی جنبشی دارد."]]},
+{title:"بدن شگفت‌انگیز",icon:"🫀",desc:"سلول‌ها و دستگاه‌های بدن",qs:[
+["کوچک‌ترین واحد زنده بدن چیست؟",["بافت","اندام","سلول","دستگاه"],2,"سلول کوچک‌ترین واحد زنده بدن است."],
+["وظیفه اصلی گلبول‌های قرمز چیست؟",["انتقال اکسیژن","هضم غذا","ساخت استخوان","دیدن نور"],0,"گلبول‌های قرمز اکسیژن را در خون جابه‌جا می‌کنند."],
+["کدام اندام خون را در بدن به گردش درمی‌آورد؟",["معده","قلب","ریه","کلیه"],1,"قلب با پمپ کردن خون، گردش خون را برقرار می‌کند."]]}
+];
+let unlocked=1,score=0,stageIndex=0,qIndex=0,hearts=3,correct=0,answered=false,earned=0;
+try{unlocked=Math.max(1,Math.min(5,Number(localStorage.getItem("scienceUnlocked"))||1));score=Number(localStorage.getItem("scienceScore"))||0}catch(e){}
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function updateTop(){document.getElementById("topScore").textContent="⭐ امتیاز: "+fa(score)}
+function hideAll(){["home","stages","game","result"].forEach(x=>document.getElementById(x).classList.add("hidden"))}
+function goHome(){hideAll();document.getElementById("home").classList.remove("hidden")}
+function showStages(){hideAll();document.getElementById("stages").classList.remove("hidden");let g=document.getElementById("stageGrid");g.innerHTML="";
+stages.forEach((s,i)=>{let b=document.createElement("button");b.className="stage";b.disabled=i+1>unlocked;b.innerHTML=`<span class="ico">${s.icon}</span><b>مرحله ${fa(i+1)}: ${s.title}</b><small>${s.desc}<br>${i+1>unlocked?"🔒 قفل است":"برای ورود لمس کن ←"}</small>`;b.onclick=()=>startStage(i);g.appendChild(b)});updateTop()}
+function startStage(i){stageIndex=i;qIndex=0;hearts=3;correct=0;earned=0;answered=false;hideAll();document.getElementById("game").classList.remove("hidden");renderQuestion()}
+function renderQuestion(){let s=stages[stageIndex],q=s.qs[qIndex];answered=false;document.getElementById("stageName").textContent=s.icon+" "+s.title;document.getElementById("hearts").textContent="❤️".repeat(hearts)+"🖤".repeat(3-hearts);document.getElementById("qCount").textContent=`پرسش ${fa(qIndex+1)} از ۳`;document.getElementById("stageScore").textContent=fa(earned)+" امتیاز";document.getElementById("bar").style.width=(qIndex/3*100)+"%";document.getElementById("question").textContent=q[0];document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");let a=document.getElementById("answers");a.innerHTML="";q[1].forEach((v,j)=>{let b=document.createElement("button");b.className="answer";b.textContent=["الف) ","ب) ","ج) ","د) "][j]+v;b.onclick=()=>choose(j,b);a.appendChild(b)})}
+function choose(j,btn){if(answered)return;answered=true;let q=stages[stageIndex].qs[qIndex],all=[...document.querySelectorAll(".answer")];all.forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add("correct")});if(j===q[2]){correct++;earned+=10;score+=10;document.getElementById("feedback").textContent="درست گفتی! ⭐ "+q[3]}else{hearts--;btn.classList.add("wrong");document.getElementById("feedback").textContent="این بار نه! پاسخ درست مشخص شده. "+q[3]}document.getElementById("hearts").textContent="❤️".repeat(hearts)+"🖤".repeat(3-hearts);document.getElementById("stageScore").textContent=fa(earned)+" امتیاز";updateTop();try{localStorage.setItem("scienceScore",score)}catch(e){}document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("nextBtn").textContent=qIndex===2?"دیدن نتیجه 🏁":"ادامه مأموریت ←"}
+function nextQuestion(){if(hearts===0){finish(false);return}if(qIndex<2){qIndex++;renderQuestion()}else finish(correct>=2)}
+function finish(win){hideAll();document.getElementById("result").classList.remove("hidden");document.getElementById("resultEmoji").textContent=win?"🏆":"🔍";document.getElementById("resultTitle").textContent=win?"مرحله با موفقیت انجام شد!":"ماموریت ناتمام ماند";document.getElementById("resultText").textContent=win?`تو ${fa(correct)} پاسخ درست دادی و ${fa(earned)} امتیاز گرفتی. ${stageIndex===4?"آزمایشگاه نجات پیدا کرد؛ تو قهرمان علوم هستی!":"مرحله بعدی در نقشه باز شد."}`:`${fa(correct)} پاسخ درست داشتی. برای باز کردن مرحله باید دست‌کم ۲ پاسخ درست بدهی. دوباره تلاش کن!`;if(win&&stageIndex+2>unlocked){unlocked=stageIndex+2;try{localStorage.setItem("scienceUnlocked",unlocked)}catch(e){}}}
+updateTop();
+</script>
+</body></html>
